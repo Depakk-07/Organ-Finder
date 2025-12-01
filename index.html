@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Organ Donation Website</title>
+
+    <!-- SIMPLE CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #008000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            text-align: center;
+            background: #054d00;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            box-shadow: 0 0 10px gray;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #008000;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .card {
+            border: 1px solid #aaa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Organ Donation & Finder System</h1>
+    </header>
+
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('register')">Register</a>
+        <a onclick="showSection('donate')">Donate Organ</a>
+        <a onclick="showSection('search')">Search Organ</a>
+    </nav>
+
+    <!-- HOME -->
+    <div id="home" class="container">
+        <h2>Welcome to Organ Donation System</h2>
+        <p>This website allows people to register as organ donors and helps patients search for available organs.</p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register" class="container" style="display:none;">
+        <h2>Register</h2>
+        <input id="name" placeholder="Full Name">
+        <input id="email" placeholder="Email">
+        <input id="city" placeholder="City">
+        <select id="role">
+            <option value="donor">Donor</option>
+            <option value="recipient">Recipient</option>
+        </select>
+        <button onclick="registerUser()">Submit</button>
+    </div>
+
+    <!-- DONATE ORGAN -->
+    <div id="donate" class="container" style="display:none;">
+        <h2>Donate an Organ</h2>
+        <input id="donorName" placeholder="Your Name">
+        <select id="organType">
+            <option>Kidney</option>
+            <option>Liver</option>
+            <option>Heart</option>
+            <option>Eye</option>
+        </select>
+        <button onclick="donateOrgan()">Donate</button>
+
+        <h3>Your Donations:</h3>
+        <div id="donationList"></div>
+    </div>
+
+    <!-- SEARCH ORGAN -->
+    <div id="search" class="container" style="display:none;">
+        <h2>Search Available Organs</h2>
+        <select id="searchOrgan">
+            <option>Kidney</option>
+            <option>Liver</option>
+            <option>Heart</option>
+            <option>Eye</option>
+        </select>
+        <button onclick="searchOrganList()">Search</button>
+
+        <h3>Results:</h3>
+        <div id="searchResults"></div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Show Sections
+        function showSection(id) {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("register").style.display = "none";
+            document.getElementById("donate").style.display = "none";
+            document.getElementById("search").style.display = "none";
+
+            document.getElementById(id).style.display = "block";
+        }
+
+        // Arrays as simple database
+        let users = [];
+        let donations = [];
+
+        // Register User
+        function registerUser() {
+            let user = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                city: document.getElementById("city").value,
+                role: document.getElementById("role").value
+            };
+
+            users.push(user);
+            alert("User Registered Successfully!");
+        }
+
+        // Donate Organ
+        function donateOrgan() {
+            let donor = document.getElementById("donorName").value;
+            let organ = document.getElementById("organType").value;
+
+            donations.push({ donor: donor, organ: organ });
+
+            alert("Organ Donated Successfully!");
+            loadDonations();
+        }
+
+        // Show donated organs
+        function loadDonations() {
+            let box = document.getElementById("donationList");
+            box.innerHTML = "";
+
+            donations.forEach(d => {
+                box.innerHTML += `
+                    <div class='card'>
+                        <b>${d.organ}</b> donated by <b>${d.donor}</b>
+                    </div>
+                `;
+            });
+        }
+
+        // Search organ
+        function searchOrganList() {
+            let organ = document.getElementById("searchOrgan").value;
+            let results = document.getElementById("searchResults");
+            results.innerHTML = "";
+
+            let found = donations.filter(d => d.organ === organ);
+
+            if (found.length === 0) {
+                results.innerHTML = "<p>No organs found</p>";
+            } else {
+                found.forEach(d => {
+                    results.innerHTML += `
+                        <div class='card'>
+                            <b>${d.organ}</b> available from <b>${d.donor}</b>
+                        </div>
+                    `;
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
